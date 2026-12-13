@@ -25,6 +25,8 @@ public class AddTwoNumbers {
 	}
 
 	public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+
+	
 		return null;
 	}
 
@@ -52,6 +54,26 @@ public class AddTwoNumbers {
 				new ListNode[] { createList(1), createList(9) },
 				createList(0, 1),
 				solution.addTwoNumbers(createList(1), createList(9)));
+
+		TestRunner.run(
+				new ListNode[] { createList(9, 9), createList(1) },
+				createList(0, 0, 1),
+				solution.addTwoNumbers(createList(9, 9), createList(1)));
+
+		TestRunner.run(
+				new ListNode[] { createList(1, 8), createList(0) },
+				createList(1, 8),
+				solution.addTwoNumbers(createList(1, 8), createList(0)));
+				
+		TestRunner.run(
+				new ListNode[] { createList(5), createList(5) },
+				createList(0, 1),
+				solution.addTwoNumbers(createList(5), createList(5)));
+
+		TestRunner.run(
+				new ListNode[] { createList(9, 9, 9), createList(9, 9, 9) },
+				createList(8, 9, 9, 1),
+				solution.addTwoNumbers(createList(9, 9, 9), createList(9, 9, 9)));
 	}
 
 	private static ListNode createList(int... values) {

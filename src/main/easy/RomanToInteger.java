@@ -41,10 +41,8 @@ public class RomanToInteger {
 
 		RomanToInteger solution = new RomanToInteger();
 
-		String name = RomanToInteger.class.getSimpleName();
-
-		TestRunner.run(name, "III", 3, solution.romanToInt("III"));
-		TestRunner.run(name, "LVIII", 58, solution.romanToInt("LVIII"));
-		TestRunner.run(name, "MCMXCIV", 1994, solution.romanToInt("MCMXCIV"));
+		TestRunner.run("III", 3, solution.romanToInt("III"));
+		TestRunner.run("LVIII", 58, solution.romanToInt("LVIII"));
+		TestRunner.run("MCMXCIV", 1994, solution.romanToInt("MCMXCIV"));
 	}
 }

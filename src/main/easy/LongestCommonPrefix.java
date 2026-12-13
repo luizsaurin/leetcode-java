@@ -38,12 +38,10 @@ public class LongestCommonPrefix {
 
 		LongestCommonPrefix solution = new LongestCommonPrefix();
 
-		String name = LongestCommonPrefix.class.getSimpleName();
+		TestRunner.run(new String[] { "flower", "flow", "flight" }, "fl", solution.longestCommonPrefix(new String[] { "flower", "flow", "flight" }));
 
-		TestRunner.run(name, new String[] { "flower", "flow", "flight" }, "fl", solution.longestCommonPrefix(new String[] { "flower", "flow", "flight" }));
+		TestRunner.run(new String[] { "flow", "flower" }, "flow", solution.longestCommonPrefix(new String[] { "flow", "flower" }));
 
-		TestRunner.run(name, new String[] { "flow", "flower" }, "flow", solution.longestCommonPrefix(new String[] { "flow", "flower" }));
-
-		TestRunner.run(name, new String[] { "dog", "racecar", "car" }, "", solution.longestCommonPrefix(new String[] { "dog", "racecar", "car" }));
+		TestRunner.run(new String[] { "dog", "racecar", "car" }, "", solution.longestCommonPrefix(new String[] { "dog", "racecar", "car" }));
 	}
 }

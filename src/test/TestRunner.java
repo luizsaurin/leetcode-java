@@ -15,7 +15,7 @@ import java.util.Objects;
  * More complex structures such as Linked Lists and Binary Trees may need custom
  * comparison methods
  * 
- * @version 1.0
+ * @version 1.1
  */
 @SuppressWarnings({ "java:S1118", "java:S106" })
 public class TestRunner {
@@ -24,7 +24,7 @@ public class TestRunner {
 	private static final String RED = "\u001B[31m";
 	private static final String RESET = "\u001B[0m";
 
-	public static void run(String name, Object input, Object expected, Object output) {
+	public static void run(Object input, Object expected, Object output) {
 
 		boolean passed = Objects.deepEquals(output, expected);
 
@@ -33,9 +33,8 @@ public class TestRunner {
 				: RED + "FAILED" + RESET;
 
 		System.out.printf(
-				"[%s] %s | Input: %s | Output: %s | Expected: %s%n",
+				"[%s] Input: %s | Output: %s | Expected: %s%n",
 				status,
-				name,
 				format(input),
 				format(output),
 				format(expected));

@@ -33,23 +33,25 @@ public class AddTwoNumbers {
 
 		AddTwoNumbers solution = new AddTwoNumbers();
 
-		ListNode l1 = createList(2, 4, 3);
-		ListNode l2 = createList(5, 6, 4);
-		ListNode expected1 = createList(7, 0, 8);
+		TestRunner.run(
+				new ListNode[] { createList(2, 4, 3), createList(5, 6, 4) },
+				createList(7, 0, 8),
+				solution.addTwoNumbers(createList(2, 4, 3), createList(5, 6, 4)));
 
-		TestRunner.run(new ListNode[] { l1, l2 }, expected1, solution.addTwoNumbers(l1, l2));
+		TestRunner.run(
+				new ListNode[] { createList(0), createList(0) },
+				createList(0),
+				solution.addTwoNumbers(createList(0), createList(0)));
 
-		ListNode l3 = createList(0);
-		ListNode l4 = createList(0);
-		ListNode expected2 = createList(0);
+		TestRunner.run(
+				new ListNode[] { createList(9, 9, 9, 9, 9, 9, 9), createList(9, 9, 9, 9) },
+				createList(8, 9, 9, 9, 0, 0, 1),
+				solution.addTwoNumbers(createList(9, 9, 9, 9, 9, 9, 9), createList(9, 9, 9, 9)));
 
-		TestRunner.run(new ListNode[] { l3, l4 }, expected2, solution.addTwoNumbers(l3, l4));
-
-		ListNode l5 = createList(9, 9, 9, 9, 9, 9, 9);
-		ListNode l6 = createList(9, 9, 9, 9);
-		ListNode expected3 = createList(8, 9, 9, 9, 0, 0, 1);
-
-		TestRunner.run(new ListNode[] { l5, l6 }, expected3, solution.addTwoNumbers(l5, l6));
+		TestRunner.run(
+				new ListNode[] { createList(1), createList(9) },
+				createList(0, 1),
+				solution.addTwoNumbers(createList(1), createList(9)));
 	}
 
 	private static ListNode createList(int... values) {

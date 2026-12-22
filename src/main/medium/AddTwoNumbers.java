@@ -24,6 +24,7 @@ public class AddTwoNumbers {
 		}
 	}
 
+	@SuppressWarnings("java:S3776")
 	public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
 
 		int carry = 0;
@@ -43,9 +44,14 @@ public class AddTwoNumbers {
 
 			int total = val1 + val2 + carry;
 
-			carry = (total >= 10) ? total / 10 : 0;
+			if (total > 9) {
+				carry = total / 10;
+				total = total - 10;
+			} else {
+				carry = 0;
+			}
 
-			current.next = new ListNode(total - 10);
+			current.next = new ListNode(total);
 			current = current.next;
 
 			if (l1 != null) {
@@ -76,21 +82,21 @@ public class AddTwoNumbers {
 		// createList(0),
 		// solution.addTwoNumbers(createList(0), createList(0)));
 
-		// TestRunner.run(
-		// new ListNode[] { createList(9, 9, 9, 9, 9, 9, 9), createList(9, 9, 9, 9) },
-		// createList(8, 9, 9, 9, 0, 0, 1),
-		// solution.addTwoNumbers(createList(9, 9, 9, 9, 9, 9, 9), createList(9, 9, 9,
-		// 9)));
+		TestRunner.run(
+				new ListNode[] { createList(9, 9, 9, 9, 9, 9, 9), createList(9, 9, 9, 9) },
+				createList(8, 9, 9, 9, 0, 0, 1),
+				solution.addTwoNumbers(createList(9, 9, 9, 9, 9, 9, 9), createList(9, 9, 9,
+						9)));
 
 		// TestRunner.run(
 		// new ListNode[] { createList(1), createList(9) },
 		// createList(0, 1),
 		// solution.addTwoNumbers(createList(1), createList(9)));
 
-		TestRunner.run(
-				new ListNode[] { createList(9, 9), createList(1) },
-				createList(0, 0, 1),
-				solution.addTwoNumbers(createList(9, 9), createList(1)));
+		// TestRunner.run(
+		// new ListNode[] { createList(9, 9), createList(1) },
+		// createList(0, 0, 1),
+		// solution.addTwoNumbers(createList(9, 9), createList(1)));
 
 		// TestRunner.run(
 		// new ListNode[] { createList(1, 8), createList(0) },
